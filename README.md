@@ -87,6 +87,7 @@ See [license and access notes](docs/selection-guide.md#license-and-access-notes)
 
 **Open source**
 
+- [Azure Event Grid Simulator](https://github.com/pm7y/AzureEventGridSimulator) - Community Event Grid emulator for custom topics, delivering to webhooks, Service Bus, Storage queues, and Event Hubs, with filtering, retries, and a web dashboard.
 - [Azure Key Vault Emulator](https://github.com/james-gould/azure-keyvault-emulator) - Community Key Vault emulator for testing Azure SDK clients locally, with Docker and .NET Aspire integration.
 - [Azurite](https://github.com/Azure/Azurite) - Open-source Azure Storage emulator from Microsoft for Blob, Queue, and Table service development and testing.
 
