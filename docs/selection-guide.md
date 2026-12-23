@@ -27,7 +27,7 @@ These are candidates to evaluate, not a benchmark ranking or a claim of intercha
 | Isolate Python logic using AWS SDK calls | Moto | Supported calls, mock lifecycle, and state isolation. |
 | Exercise an AWS event-driven application | AWS Emulator, fakecloud, Floci, Hiraeth, LocalEmu, MiniStack, LocalStack | Published operation fidelity plus a complete publish → consume → retry path, not just resource creation. |
 | Test one AWS dependency | ElasticMQ, S3Mock, S3Proxy; DynamoDB Local | Exact database, queue, or object operations required by the application. |
-| Test an Azure application dependency | Azure Key Vault Emulator, Azurite; Cosmos DB, Event Hubs, or Service Bus emulators | SDK connectivity, TLS, and required data-plane behavior. |
+| Test an Azure application dependency | Azure Event Grid Simulator, Azure Key Vault Emulator, Azurite; Cosmos DB, Event Hubs, or Service Bus emulators | SDK connectivity, TLS, and required data-plane behavior. |
 | Test several Azure APIs together | Floci AZ, miniblue, Topaz; LocalStack for Azure | Cross-service behavior, runtime requirements, and which services need external engines or backends. |
 | Test a Firebase application | Firebase Local Emulator Suite | Auth, Security Rules, database events, and function triggers used by the app. |
 | Test Google Cloud data and messaging clients | Provider emulators; Fake GCS Server, Fullstory, BigQuery, Cloud Tasks, or Pub/Sub pstest for Go | Client endpoints, SQL/queries, messages, tasks, and failure semantics. |
@@ -75,6 +75,7 @@ Delivery describes how you consume the tool, rather than guessing the implementa
 
 | Tool | Access group | API scope | How it runs | Maintainer | Key evaluation question |
 | --- | --- | --- | --- | --- | --- |
+| [Azure Event Grid Simulator](https://github.com/pm7y/AzureEventGridSimulator) | Open source | Event Grid custom topics | .NET tool, binary, or Docker; .NET Aspire integration | Community | Topics come from a config file, not Azure Resource Manager; system topics, domains, and namespaces are not emulated. Check TLS trust and delivery to your subscribers. |
 | [Azure Key Vault Emulator](https://github.com/james-gould/azure-keyvault-emulator) | Open source | Key Vault APIs | Docker; .NET Aspire integration | Community | Check secrets/keys/certificates coverage, TLS trust, and persistence. |
 | [Azurite](https://github.com/Azure/Azurite) | Open source | Blob, Queue, Table Storage | npm CLI, Docker, or VS Code extension | Microsoft | Verify required API versions and storage-specific behavior. |
 | [Floci AZ](https://github.com/floci-io/floci-az) | Open source | Azure APIs | Docker / Compose; engine-backed services | Community | Verify SDK routing, TLS, auth mode, and Docker requirements per service. |
